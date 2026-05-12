@@ -1,1 +1,95 @@
-Test
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 투자 브리핑 대시보드</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --primary-color: #007bff;
+            --accent-color: #ff4757;
+            --text-main: #2f3542;
+            --text-sub: #747d8c;
+        }
+        body {
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container { width: 100%; max-width: 500px; }
+        header { text-align: center; margin-bottom: 25px; }
+        header h1 { font-size: 1.5rem; margin-bottom: 5px; color: var(--primary-color); }
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; }
+        .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .market-item { background: #f8f9fa; padding: 10px; border-radius: 10px; text-align: center; }
+        .market-val { display: block; font-size: 1.1rem; font-weight: bold; color: var(--accent-color); }
+        .stock-info { border-left: 4px solid var(--primary-color); padding-left: 15px; }
+        .stock-name { font-size: 1.2rem; font-weight: bold; color: #2f3542; }
+        .target-price { color: var(--accent-color); font-weight: bold; }
+        ul { padding-left: 20px; margin: 10px 0 0 0; color: var(--text-sub); font-size: 0.9rem; }
+        li { margin-bottom: 8px; }
+        footer { text-align: center; font-size: 0.8rem; color: var(--text-sub); margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="today-date">Stock AI Briefing</h1>
+            <p>간밤 미 증시 분석 기반 오늘의 추천</p>
+        </header>
+
+        <!-- 미 증시 요약 -->
+        <div class="card">
+            <div class="card-title">🇺🇸 미 증시 주요 지수 (종가)</div>
+            <div class="market-grid">
+                <div class="market-item">
+                    <span>NASDAQ</span>
+                    <span class="market-val">16,428.82 ▲ 1.2%</span>
+                </div>
+                <div class="market-item">
+                    <span>S&P 500</span>
+                    <span class="market-val">5,222.68 ▲ 0.8%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 국내 추천 종목 -->
+        <div class="card">
+            <div class="card-title">🚀 오늘의 원픽 종목</div>
+            <div class="stock-info">
+                <div class="stock-name">SK하이닉스 (000660)</div>
+                <div>매수 의견: <span style="color:blue">Market Buy</span></div>
+                <div>단기 목표가: <span class="target-price">320,000원</span></div>
+            </div>
+            <ul>
+                <li><strong>HBM 독점적 지위:</strong> 엔비디아의 차세대 GPU 출시에 따른 HBM3E 공급 물량 확대 확정적.[span_0](start_span)[span_0](end_span)</li>
+                <li><strong>실적 턴어라운드:</strong> 2026년 영업이익 역대 최대치 경신 전망 및 경쟁사 대비 압도적 수율.[span_1](start_span)[span_1](end_span)</li>
+                <li><strong>외인 수급 유입:</strong> 미 반도체 지수 상승에 따른 외국인 자금의 국내 반도체 섹터 집중 유입 가능성.[span_2](start_span)[span_2](end_span)</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>Created for Mobile View • Auto-updated via GitHub</p>
+            <p>© 2026 Stock AI Briefing</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('today-date').innerText = new Date().toLocaleDateString() + ' Briefing';
+    </script>
+</body>
+</html>
